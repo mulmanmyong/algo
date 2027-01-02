@@ -1,0 +1,11 @@
+-- 코드를 입력하세요
+SELECT CAR_ID,
+       CASE
+           -- 2022-10-16이 포함되는 가 확인 포함되면 1 아니면 0
+           WHEN MAX(CASE WHEN '2022-10-16' BETWEEN START_DATE AND END_DATE THEN 1 ELSE 0 END) = 1
+           THEN '대여중'
+           ELSE '대여 가능'
+       END AS AVAILABILITY
+FROM CAR_RENTAL_COMPANY_RENTAL_HISTORY
+GROUP BY CAR_ID
+ORDER BY CAR_ID DESC;
